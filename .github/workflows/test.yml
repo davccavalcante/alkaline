@@ -1,0 +1,86 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Coverage thresholds run only on Node 22, the version that exercises the
+      # full surface. On Node 20 the node:sqlite cell is unavailable (needs
+      # 22.5+), so its tests skip and coverage cannot reach the threshold; we
+      # still run the functional suite there to catch real regressions.
+      - name: Test (with coverage)
+        if: matrix.node == '22'
+        run: pnpm test:coverage
+
+      - name: Test
+        if: matrix.node != '22'
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: CLI smoke (help and version must exit 0)
+        run: |
+          # Exercise the published CLI shape: `alkaline help` and `alkaline version`
+          # must exit 0. Both are free of node:sqlite, so they pass on Node 20 too.
+          # Catches missing-file / broken-shebang regressions before they reach
+          # consumers via `npx @takk/alkaline`.
+          node dist/cli/index.js help | grep -q "alkaline"
+          node dist/cli/index.js version | grep -q "1.0.0"
+
+      # Package-metadata validation (publint, attw, pack-smoke) inspects the
+      # built artifact's static shape, which does not vary across Node versions,
+      # so it runs once on Node 22. It must not run on Node 20 either: publint and
+      # pnpm pack shell out to pnpm, and pnpm requires Node.js 22.13+.
+      - name: Validate package metadata (Node 22 only)
+        if: matrix.node == '22'
+        run: pnpm publint
+
+      - name: Validate published types (Node 22 only)
+        if: matrix.node == '22'
+        run: pnpm attw
+        continue-on-error: true
+
+      - name: Pack (smoke, Node 22 only)
+        if: matrix.node == '22'
+        run: pnpm pack --pack-destination /tmp
+
+      - name: Upload coverage (Node 22 only)
+        if: matrix.node == '22'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/

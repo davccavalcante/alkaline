@@ -1,0 +1,63 @@
+[
+  {
+    "name": "@takk/alkaline (ESM core)",
+    "path": "dist/index.js",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline (CJS core)",
+    "path": "dist/index.cjs",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/store",
+    "path": "dist/store/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/sqlite",
+    "path": "dist/sqlite/index.js",
+    "limit": "6 kB",
+    "brotli": true,
+    "ignore": ["node:sqlite"]
+  },
+  {
+    "name": "@takk/alkaline/postgres",
+    "path": "dist/postgres/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/redis",
+    "path": "dist/redis/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/board",
+    "path": "dist/board/index.js",
+    "limit": "9 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/replay",
+    "path": "dist/replay/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/mcp",
+    "path": "dist/mcp/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/alkaline/edge (ESM)",
+    "path": "dist/edge/index.js",
+    "limit": "12 kB",
+    "brotli": true
+  }
+]

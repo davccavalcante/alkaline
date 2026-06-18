@@ -1,0 +1,228 @@
+{
+  "name": "@takk/alkaline",
+  "version": "1.0.0",
+  "description": "Alkaline: embeddable durable execution for Massive Intelligence (IM) agents and non-human entities (NHEs), the embedded Temporal you import instead of operate. A zero-runtime-dependency, TypeScript-first workflow kernel that gives any long-running agent durable state, deterministic replay, automatic retries, native graph cycle detection, depth limits, and an enforced token budget, with no sidecar service. Event-sourced history with faithful replay, signals, queries, pause and resume, and a Hermes-Kanban-style durable task board with heartbeats and zombie reclaim. The state store is a swappable, rechargeable battery: a universal in-memory cell, a node:sqlite cell, and dependency-injected Postgres and Redis cells, hot-swapped or migrated at runtime. Works in Node, edge runtimes, and embedded targets, with optional bridges to @takk/keymesh, @takk/modelchain, @takk/behavioralai, @takk/noeticos, @takk/racs, @takk/gaptime, @takk/krikos and @takk/mcpcustoms.",
+  "keywords": [
+    "durable-execution",
+    "durable-workflows",
+    "workflow-engine",
+    "workflow-kernel",
+    "deterministic-replay",
+    "event-sourcing",
+    "cycle-detection",
+    "depth-limit",
+    "token-budget",
+    "agent-runtime",
+    "long-running-agents",
+    "task-board",
+    "kanban",
+    "sqlite",
+    "postgres",
+    "redis",
+    "hermes-agent",
+    "ai-agents",
+    "llm",
+    "edge",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://github.com/davccavalcante/alkaline",
+  "bugs": {
+    "url": "https://github.com/davccavalcante/alkaline/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/alkaline.git"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "David C Cavalcante",
+    "email": "davcavalcante@proton.me",
+    "url": "https://takk.ag"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/store/index.d.ts",
+        "default": "./dist/store/index.js"
+      },
+      "require": {
+        "types": "./dist/store/index.d.cts",
+        "default": "./dist/store/index.cjs"
+      }
+    },
+    "./sqlite": {
+      "import": {
+        "types": "./dist/sqlite/index.d.ts",
+        "default": "./dist/sqlite/index.js"
+      },
+      "require": {
+        "types": "./dist/sqlite/index.d.cts",
+        "default": "./dist/sqlite/index.cjs"
+      }
+    },
+    "./postgres": {
+      "import": {
+        "types": "./dist/postgres/index.d.ts",
+        "default": "./dist/postgres/index.js"
+      },
+      "require": {
+        "types": "./dist/postgres/index.d.cts",
+        "default": "./dist/postgres/index.cjs"
+      }
+    },
+    "./redis": {
+      "import": {
+        "types": "./dist/redis/index.d.ts",
+        "default": "./dist/redis/index.js"
+      },
+      "require": {
+        "types": "./dist/redis/index.d.cts",
+        "default": "./dist/redis/index.cjs"
+      }
+    },
+    "./board": {
+      "import": {
+        "types": "./dist/board/index.d.ts",
+        "default": "./dist/board/index.js"
+      },
+      "require": {
+        "types": "./dist/board/index.d.cts",
+        "default": "./dist/board/index.cjs"
+      }
+    },
+    "./replay": {
+      "import": {
+        "types": "./dist/replay/index.d.ts",
+        "default": "./dist/replay/index.js"
+      },
+      "require": {
+        "types": "./dist/replay/index.d.cts",
+        "default": "./dist/replay/index.cjs"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/mcp/index.d.ts",
+        "default": "./dist/mcp/index.js"
+      },
+      "require": {
+        "types": "./dist/mcp/index.d.cts",
+        "default": "./dist/mcp/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "worker": "./dist/edge/index.js",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "alkaline": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist coverage .tsbuildinfo",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "lint:fix": "biome check --write src tests",
+    "format": "biome format --write src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "publint": "publint",
+    "attw": "attw --pack --ignore-rules=no-resolution",
+    "size": "size-limit",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "prepack": "pnpm run build",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint"
+  },
+  "peerDependencies": {
+    "@takk/behavioralai": ">=1.0.0",
+    "@takk/gaptime": ">=1.0.0",
+    "@takk/keymesh": ">=1.0.0",
+    "@takk/krikos": ">=1.0.0",
+    "@takk/mcpcustoms": ">=1.0.0",
+    "@takk/modelchain": ">=1.0.0",
+    "@takk/noeticos": ">=1.0.0",
+    "@takk/racs": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/behavioralai": {
+      "optional": true
+    },
+    "@takk/gaptime": {
+      "optional": true
+    },
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/krikos": {
+      "optional": true
+    },
+    "@takk/mcpcustoms": {
+      "optional": true
+    },
+    "@takk/modelchain": {
+      "optional": true
+    },
+    "@takk/noeticos": {
+      "optional": true
+    },
+    "@takk/racs": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": false,
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.3",
+    "@biomejs/biome": "^2.5.0",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.9.3",
+    "@vitest/coverage-v8": "^4.1.9",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

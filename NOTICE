@@ -1,0 +1,40 @@
+@takk/alkaline
+Copyright 2026 David C Cavalcante
+
+This product includes software developed by David C Cavalcante
+(https://takk.ag, davcavalcante@proton.me / say@takk.ag).
+
+Alkaline is embeddable, zero-runtime-dependency durable execution for Massive
+Intelligence (IM) agents and non-human entities (NHEs): durable state,
+deterministic replay, opt-in retries, native cycle detection, an enforced token
+budget, and a multi-agent task board, with no sidecar service.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+the software in this repository except in compliance with the License. A copy of
+the License is in the LICENSE file at the root of this repository, and is also
+available at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+────────────────────────────────────────────────────────────────────────────
+THIRD-PARTY COMPONENTS
+────────────────────────────────────────────────────────────────────────────
+
+Alkaline has ZERO required runtime dependencies. The Postgres and Redis
+state-store cells take a database client you inject; Alkaline imports no driver.
+Optional bridges to sibling @takk packages are peer dependencies, resolved only
+when the matching entry is imported. Each is distributed under its own license.
+
+The core, edge, board, replay, store, postgres, and redis bundles use only the
+runtime's built-in features; the SQLite cell loads the built-in node:sqlite
+lazily. None pulls in a third-party runtime dependency.
+
+Development-only tooling (NOT shipped in the published package):
+
+  - tsup, MIT
+  - vitest, MIT
+  - typescript, Apache-2.0
+  - @biomejs/biome, MIT OR Apache-2.0
+  - publint, MIT
+  - @arethetypeswrong/cli, MIT
+  - size-limit, MIT
